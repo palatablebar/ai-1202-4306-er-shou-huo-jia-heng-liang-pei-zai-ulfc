@@ -10,7 +10,7 @@
 | M2 | 在线发布 | 事务提交当前索引、词典与授权指纹。撤回与收紧授权跨回滚保留。 | `src/beamfit/rack_editions/service.py`、`src/beamfit/rack_editions/reconcile.py` | `tests/test_edition.py` |
 | M3 | 查询理解 | 按生效窗口解读词典，以原文字符区间提供改写证据。 | `src/beamfit/bay_measure/service.py`、`src/beamfit/bay_measure/rewrite.py` | `tests/test_query.py` |
 | M4 | 多路检索 | 先检验可见范围，再融合文本倒排与第二条检索路径。 | `src/beamfit/load_postings/service.py`、`src/beamfit/load_postings/postings.py` | `tests/test_recall.py` |
-| M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。 | `src/beamfit/upright_fit/service.py`、`src/beamfit/upright_fit/fit_rules.py` | `tests/test_policy.py` |
+| M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。巡检读数折减成色与承载，未确认读数只拦截不改排位。 | `src/beamfit/upright_fit/service.py`、`src/beamfit/upright_fit/fit_rules.py`、`src/beamfit/upright_fit/inspection.py` | `tests/test_policy.py`、`tests/test_inspection.py` |
 | M6 | 线上事件 | 把停用、授权、观测和预约事件绑定在对象修订与生效时刻上。 | `src/beamfit/hold_ledger/service.py`、`src/beamfit/hold_ledger/fold.py` | `tests/test_events.py` |
 | M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/beamfit/beam_offer/service.py`、`src/beamfit/beam_offer/present.py` | `tests/test_receipt.py` |
 
@@ -28,5 +28,9 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/beamfit/load_postings/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/beamfit/beam_offer/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/beamfit/rack_editions/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| TRAP-55 | 单次锈蚀或弯曲读数直接左右排位 | 未确认读数只拦截不改排位，确认后计入 | `src/beamfit/upright_fit/inspection.py` | `tests/test_inspection.py::TestInspection::test_single_reading_gates_without_reranking` |
+| TRAP-56 | 等复测期间按目录成色放行变形梁 | 单次读数按保守折减先行拦截 | `src/beamfit/upright_fit/fit_rules.py` | `tests/test_inspection.py::TestInspection::test_single_reading_withholds_deformed_beam` |
+| TRAP-57 | 老旧巡检读数仍旧全额影响承载判断 | 读数影响按半衰期随年龄衰减 | `src/beamfit/upright_fit/inspection.py` | `tests/test_inspection.py::TestInspection::test_reading_influence_decays_with_age` |
+| TRAP-58 | 改版换翻修梁或禁售后沿用旧巡检 | 读数绑定对象修订号，改版即失效 | `src/beamfit/hold_ledger/fold.py` | `tests/test_inspection.py::TestInspection::test_edition_change_retires_old_readings` |
 
 变动的完整示例在 `sample_data/beam-batches.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。

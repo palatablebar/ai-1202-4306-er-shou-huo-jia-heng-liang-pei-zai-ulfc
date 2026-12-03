@@ -3,6 +3,7 @@ from math import isfinite
 
 from .contracts import Decision, BayMeasure
 from .fit_rules import evaluate, upright_dimensions, verify_need, pair_disposition
+from ..domain import INSPECTION
 from ..primitives import Problem
 
 
@@ -15,12 +16,12 @@ class ServiceResult:
     review: dict
 
 
-def decide(retrieval, live, frame, intent):
+def decide(retrieval, live, frame, intent, policy=None):
     if retrieval.edition != live.edition or intent.stamp != retrieval.stamp:
         raise Problem('POLICY_VERSION_CHANGED', status=409)
     requirements = BayMeasure.read(intent.facts)
     verify_need(requirements)
-    evaluated = evaluate(retrieval.hits, requirements, frame, live.states, intent)
+    evaluated = evaluate(retrieval.hits, requirements, frame, live.states, intent, policy or INSPECTION)
     evaluated = tuple(evaluated)
     expected = {hit.row['key'] for hit in retrieval.hits}
     seen = {entry.hit.row['key'] for entry in evaluated}

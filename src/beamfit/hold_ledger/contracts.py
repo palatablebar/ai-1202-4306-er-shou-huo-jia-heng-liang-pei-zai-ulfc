@@ -36,6 +36,7 @@ class Signal:
     blocked: bool = False
     audience: tuple[str, ...] | None = None
     reading: dict = field(default_factory=dict)
+    readings: tuple = ()
     exposure: list = field(default_factory=list)
     outcome: list = field(default_factory=list)
     reservations: list = field(default_factory=list)

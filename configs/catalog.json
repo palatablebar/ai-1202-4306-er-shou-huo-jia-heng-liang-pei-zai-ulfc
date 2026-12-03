@@ -32,6 +32,13 @@
       "min": 0
     }
   },
+  "inspection": {
+    "bend_points_per_mm": 2.5,
+    "confirm_readings": 2,
+    "half_life_days": 45,
+    "rust_points_per_pct": 0.6,
+    "schema": "beam-inspection"
+  },
   "market": "salvage",
   "title": "二手货架横梁配载"
 }

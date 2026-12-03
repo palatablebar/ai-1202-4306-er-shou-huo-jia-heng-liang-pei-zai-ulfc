@@ -48,6 +48,16 @@
 
 来源行具有 `key`、`revision`、`label`、`body`、`market`、`group`、`opens`、`closes`、`audience`、`tags` 和领域专用的 `fields`。词典条目包括 `term`、`target`、`locale`、`from`、`until` 与 `priority`。增量撤单只提交 `key`、`revision` 和 `withdraw: true`。时间窗口采用左闭右开。
 
+## 巡检读数
+
+`POST /api/signals` 以 `kind=reading`、`data.schema=beam-inspection` 写入巡检读数，`data` 还须包含 `corrosion_pct`（锈蚀面积比 0–100）与 `bending_mm`（弯曲挠度 0–500）。读数按目标修订号生效：目录改版换上翻修梁（新修订号）、撤单禁售或停用之后，旧读数自动失效，倒排召回与放行都按当前状态改判。
+
+缺陷越重，成色与折减承载越低：每 1% 锈蚀扣 0.6 成色点，每 1mm 弯曲扣 2.5 成色点，权重与半衰期见 `configs/catalog.json` 的 `inspection` 节。读数影响按半衰期 45 天随年龄衰减，巡检越旧，对承载判断的影响越小。
+
+锈蚀和弯曲只有一次读数时，服务按保守口径处理：成色或折减承载不达标的梁以 `INSPECTION_UNCONFIRMED` 排除，等复测不会放行已经变形的梁；但未确认的读数不改变排位分值，避免单次读数造成排位波动。两次及以上读数确认后，扣减同时计入成色判定与排位。折减后承载达不到 `load_kg` 的梁不得入选。
+
+返回行 `details.inspection` 给出 `readings`、`confirmed`、`condition_effective`、`penalty_points` 与 `governing_reading_age_s`；`supported_kg` 等数值按保守口径出具。
+
 ## 检索与响应
 
 本服务使用 `稀疏 TF-IDF 余弦` 文本检索和 `character` 辅助路径。每路先确定名次，再加总 `1 / (28 + rank)`。无权限和已停用记录不进入倒排集合。授权变动以当前时间和请求时间中较晚的时间核验，特征观测仍读取请求时点。每个返回结果附业务判定理由、来源和对象修订号。`metrics.considered` 等于 `eligible + withheld`，`rendered` 受结果数量上限约束。

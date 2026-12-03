@@ -24,6 +24,7 @@ def fold(connection, catalog, at, enforce_at):
         WHERE observed_at<=? OR (observed_at<=? AND event_type IN ('block','resume','access'))
         ORDER BY observed_at,sequence''',(at,enforce_at)).fetchall()
     authorized, available, readouts, history = {}, {}, {}, defaultdict(list)
+    readings = defaultdict(list)
     known = {ref:record['revision'] for ref,record in catalog.rows.items()}
     publisher_limit = max((note['sequence'] for note in signal_rows),default=0)
     for note in signal_rows:
@@ -37,13 +38,16 @@ def fold(connection, catalog, at, enforce_at):
             available[target] = category != 'block'
         elif known[target] == note['revision']:
             if category == 'reading':
-                readouts[target] = {**decode(note['report']),'observed_at':note['observed_at']}
+                payload = {**decode(note['report']),'observed_at':note['observed_at']}
+                readouts[target] = payload
+                readings[target].append(payload)
             else:
                 history[target].append((category,note['observed_at'],note['report']))
     active_targets = authorized.keys() | available.keys() | readouts.keys() | history.keys()
     report = {}
     for target in active_targets:
-        review = Signal(blocked=not available.get(target,True),audience=authorized.get(target),reading=readouts.get(target,{}))
+        review = Signal(blocked=not available.get(target,True),audience=authorized.get(target),
+                        reading=readouts.get(target,{}),readings=tuple(readings.get(target,())))
         for code, recorded_at, payload in history.get(target,()):
             retain(review,code,decode(payload),recorded_at,at)
         report[target] = review

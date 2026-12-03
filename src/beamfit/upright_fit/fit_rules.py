@@ -2,6 +2,7 @@ from ..primitives import Problem
 from decimal import Decimal
 
 from .contracts import allow, refuse
+from .inspection import assess, effective_condition
 
 
 def derated_kg(rating, condition):
@@ -9,25 +10,37 @@ def derated_kg(rating, condition):
     return Decimal(str(rating)) * scale
 
 
-def evaluate(hits, spec, frame, states, intent):
+def evaluate(hits, spec, frame, states, intent, policy):
     accepted, exclusions = [], []
+    required = Decimal(str(spec.load_kg))
     for hit in hits:
         beam = hit.row['fields']
         geometry = (beam['step_mm'], beam['holes'], beam['maker'])
         if geometry != (spec.step_mm, spec.holes, spec.maker) or beam['height_mm'] > spec.clearance_mm:
             exclusions.append(refuse(hit, 'UPRIGHT_DOES_NOT_MATCH', supplied_mm=beam['step_mm']))
             continue
-        condition = beam['condition']
-        if not spec.min_condition <= condition <= 100 or not beam['pairing']:
+        if not beam['pairing']:
             exclusions.append(refuse(hit, 'CONDITION_OR_PAIR_UNVERIFIED'))
             continue
-        supported = derated_kg(beam['rating_kg'], condition)
-        capacity = supported - Decimal(str(spec.load_kg))
-        if capacity < 0:
-            exclusions.append(refuse(hit, 'DERATED_LOAD_INSUFFICIENT', supported_kg=str(supported)))
+        signal = states.get(hit.row['key'])
+        verdict = assess(() if signal is None else signal.readings, frame.at, policy)
+        gate_condition = effective_condition(beam['condition'], verdict.gate_penalty)
+        rank_condition = effective_condition(beam['condition'], verdict.rank_penalty)
+        evidence = {'inspection': verdict.details(gate_condition)} if verdict.readings else {}
+        if not spec.min_condition <= gate_condition <= 100:
+            reason = 'INSPECTION_UNCONFIRMED' if spec.min_condition <= rank_condition else 'CONDITION_OR_PAIR_UNVERIFIED'
+            exclusions.append(refuse(hit, reason, **evidence))
             continue
-        accepted.append(allow(hit, 'BEAM_FITS', float(capacity), beam_pair=beam['pairing'], supported_kg=str(supported),
-                              spare_height_mm=spec.clearance_mm-beam['height_mm'], extra_capacity_kg=str(capacity)))
+        supported = derated_kg(beam['rating_kg'], gate_condition)
+        capacity = supported - required
+        if capacity < 0:
+            rank_supported = derated_kg(beam['rating_kg'], rank_condition)
+            reason = 'INSPECTION_UNCONFIRMED' if rank_supported >= required else 'DERATED_LOAD_INSUFFICIENT'
+            exclusions.append(refuse(hit, reason, supported_kg=str(supported), **evidence))
+            continue
+        margin = derated_kg(beam['rating_kg'], rank_condition) - required
+        accepted.append(allow(hit, 'BEAM_FITS', float(margin), beam_pair=beam['pairing'], supported_kg=str(supported),
+                              spare_height_mm=spec.clearance_mm-beam['height_mm'], extra_capacity_kg=str(capacity), **evidence))
     accepted.sort(key=lambda row: (-row.value, row.details['spare_height_mm'], row.hit.row['key']))
     return accepted + exclusions
 

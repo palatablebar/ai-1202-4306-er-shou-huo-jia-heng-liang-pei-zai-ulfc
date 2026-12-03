@@ -9,6 +9,14 @@ MARKET = CONFIG['market']
 TITLE = CONFIG['title']
 COMMAND = 'select-beam'
 FIELD_RULES = CONFIG['fields']
+INSPECTION = {
+    'schema': 'beam-inspection',
+    'rust_points_per_pct': 0.6,
+    'bend_points_per_mm': 2.5,
+    'half_life_days': 45,
+    'confirm_readings': 2,
+    **CONFIG.get('inspection', {}),
+}
 SAMPLE = ROOT / 'sample_data' / 'beam-batches.json'
 ROUTE = '/api/' + COMMAND
 

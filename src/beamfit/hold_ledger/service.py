@@ -1,5 +1,6 @@
 from .contracts import LiveEvent
 from .fold import fold
+from ..domain import INSPECTION
 from ..primitives import Problem, decode, integer, key, moment, real, stable
 
 
@@ -21,7 +22,9 @@ def validate(event):
             raise Problem('EMPTY_RESERVATION')
         key(data.get('request'), 'request')
     elif kind == 'reading':
-        key(data.get('schema'), 'schema')
+        if key(data.get('schema'), 'schema') == INSPECTION['schema']:
+            real(data.get('corrosion_pct'), 'corrosion_pct', 0, 100)
+            real(data.get('bending_mm'), 'bending_mm', 0, 500)
     return event
 
 
