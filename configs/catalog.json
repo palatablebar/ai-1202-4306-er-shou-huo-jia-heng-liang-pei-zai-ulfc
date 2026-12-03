@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "condition": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "height_mm": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "holes": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "maker": {
+      "kind": "text"
+    },
+    "pairing": {
+      "kind": "text"
+    },
+    "rating_kg": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "step_mm": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    }
+  },
+  "market": "salvage",
+  "title": "二手货架横梁配载"
+}

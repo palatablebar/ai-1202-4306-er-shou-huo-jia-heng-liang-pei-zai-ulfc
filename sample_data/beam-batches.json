@@ -1,0 +1,356 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {},
+      "event": "service-change",
+      "kind": "block",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "仓储 横梁",
+      "term": "蓝仓梁"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "仓储 横梁 复核",
+      "term": "蓝仓梁"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "三孔钢梁复核",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "仓储",
+          "横梁",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "BEAM_FITS"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "三孔钢梁",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储修补横梁为四挂钩，安装高度必须留检验空间。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 88,
+          "height_mm": 88,
+          "holes": 4,
+          "maker": "wellrack",
+          "pairing": "blue-b",
+          "rating_kg": 890.0,
+          "step_mm": 50
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "四孔修补梁",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "三孔钢梁待生效",
+        "market": "salvage",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储修补横梁为四挂钩，安装高度必须留检验空间。",
+        "closes": 1796176740,
+        "fields": {
+          "condition": 88,
+          "height_mm": 88,
+          "holes": 4,
+          "maker": "wellrack",
+          "pairing": "blue-b",
+          "rating_kg": 890.0,
+          "step_mm": 50
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "四孔修补梁旧档",
+        "market": "salvage",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 88,
+          "height_mm": 88,
+          "holes": 4,
+          "maker": "wellrack",
+          "pairing": "blue-b",
+          "rating_kg": 890.0,
+          "step_mm": 50
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "三孔钢梁",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "三孔钢梁",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "仓储横梁配蓝色立柱，三挂钩。库位标明梁对静态核准重量，腐蚀后折减。",
+        "closes": 1796205600,
+        "fields": {
+          "condition": 93,
+          "height_mm": 75,
+          "holes": 3,
+          "maker": "wellrack",
+          "pairing": "blue-a",
+          "rating_kg": 960.0,
+          "step_mm": 50
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "salvage",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "仓储",
+          "横梁"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "clearance_mm": 78,
+      "holes": 3,
+      "load_kg": 720.0,
+      "maker": "wellrack",
+      "min_condition": 85,
+      "step_mm": 50
+    },
+    "limit": 6,
+    "query": "找 蓝仓梁",
+    "request": "replay-normal"
+  }
+}

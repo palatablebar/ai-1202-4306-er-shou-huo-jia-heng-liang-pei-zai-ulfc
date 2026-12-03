@@ -1,0 +1,10 @@
+[project]
+name = "beamfit"
+version = "0.1.0"
+description = "二手货架横梁配载"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
